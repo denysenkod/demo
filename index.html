@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #1a1714;
+            --card: #252219;
+            --card-border: #3a3428;
+            --accent: #c8a45a;
+            --accent-glow: #c8a45a33;
+            --text: #e8e0d4;
+            --text-muted: #8a7e6e;
+            --input-bg: #1e1b16;
+            --input-border: #3a3428;
+            --input-focus: #c8a45a;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--bg);
+            font-family: 'Outfit', sans-serif;
+            overflow: hidden;
+        }
+
+        /* Ambient background texture */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 60% at 20% 30%, #2a1f0f44 0%, transparent 70%),
+                radial-gradient(ellipse 60% 50% at 80% 70%, #1a0f0544 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Grain overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            opacity: 0.03;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+            pointer-events: none;
+        }
+
+        .card {
+            position: relative;
+            background: var(--card);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 48px 44px 44px;
+            width: 440px;
+            max-width: 90vw;
+            box-shadow:
+                0 4px 24px #00000040,
+                0 0 80px var(--accent-glow);
+            animation: cardIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(24px) scale(0.97);
+            }
+        }
+
+        /* Decorative corner accent */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: 40px;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 0 0 4px 4px;
+        }
+
+        .label {
+            font-family: 'DM Serif Display', serif;
+            font-size: 22px;
+            color: var(--text);
+            letter-spacing: 0.02em;
+            margin-bottom: 8px;
+            animation: fadeUp 0.6s 0.2s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .sublabel {
+            font-size: 13px;
+            font-weight: 300;
+            color: var(--text-muted);
+            margin-bottom: 28px;
+            letter-spacing: 0.03em;
+            animation: fadeUp 0.6s 0.3s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+        }
+
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 24px;
+            animation: fadeUp 0.6s 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 16px 20px;
+            background: var(--input-bg);
+            border: 1.5px solid var(--input-border);
+            border-radius: 12px;
+            color: var(--text);
+            font-family: 'Outfit', sans-serif;
+            font-size: 15px;
+            font-weight: 300;
+            letter-spacing: 0.02em;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        input[type="text"]::placeholder {
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--input-focus);
+            box-shadow: 0 0 0 3px var(--accent-glow), 0 2px 12px #00000030;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            animation: fadeUp 0.6s 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        #cancel-btn {
+            padding: 12px 32px;
+            background: transparent;
+            border: 1.5px solid var(--card-border);
+            border-radius: 10px;
+            color: var(--text-muted);
+            font-family: 'Outfit', sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #cancel-btn::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent-glow), transparent);
+            opacity: 0;
+            transition: opacity 0.25s;
+        }
+
+        #cancel-btn:hover {
+            border-color: var(--accent);
+            color: var(--text);
+        }
+
+        #cancel-btn:hover::before {
+            opacity: 1;
+        }
+
+        #cancel-btn:active {
+            transform: scale(0.97);
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <div class="label">Enter Your Text</div>
+        <div class="sublabel">Type something below to get started</div>
+        <div class="input-wrapper">
+            <input type="text" id="textbox" placeholder="Enter text...">
+        </div>
+        <div class="actions">
+            <button id="cancel-btn">Cancel</button>
+        </div>
+    </div>
+    <script>
+        document.getElementById('cancel-btn').addEventListener('click', function () {
+            document.getElementById('textbox').value = '';
+        });
+    </script>
+</body>
+</html>
